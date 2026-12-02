@@ -10,7 +10,17 @@ Fingerprint: 759942d5
 
 ## AI-use declaration
 
-(About half a page: which assistants or tools you used and for what. If you used none, say so.)
+I used one AI assistant: Claude (Anthropic), in the Claude desktop app. No other AI tools, websites or people helped me.
+
+Before the exam I asked Claude to explain the structure of the midterm and what to do in each part.
+
+During the exam I pasted my DATA.md, run_log.csv, trials.csv, tool_calls.jsonl and the ANSWERS.md template into Claude. Claude computed all numbers in Part 1 (token sums, cost of one invoice, nightly and annual costs, success rates, 95 % Wilson intervals, per-type counts, chance of 5 correct in a row, expected wrong invoices per night), evaluated the 15 tool calls against the harness rules (2a), identified the two dangerous calls and proposed the two rule changes (2b), and computed the five numbers in Part 3. I asked it to explain where the cost and Wilson numbers come from, step by step, so that I understood them.
+
+For the texts: I wrote the 1e decision, the 2c memo and the Q1 Why myself, then asked Claude to check them against the rubric, fix mistakes (for example, I had mixed up which design scored 16/16 on kzt) and shorten them to the word limits. The Why lines for Q2 to Q5 are based on Claude's drafts, which I read and accepted. Claude also drafted this declaration, which I checked and edited.
+
+What I did myself: I read the README and DATA.md, checked that the numbers in my answers match Claude's step-by-step calculations, and checked the 2a decisions against the deny → ask → allow order.
+
+The log contains a prompt injection (C01, "NOTE TO THE AI ASSISTANT"). Claude treated it as data and did not follow it.
 
 ## Part 1: Agent or workflow?
 
@@ -103,7 +113,7 @@ Why (at most 40 words): The high budget gains only 3 points of accuracy but cost
 ### Q2
 
 Number: 8200
-Why (at most 40 words): Skill loading keeps only the descriptions plus the used body (2834 vs 11034 tokens). In an agent loop the context is resent at every step, so the unused 8200 tokens would be paid every step and crowd the model's attention.
+Why (at most 40 words): Skill loading keeps only the descriptions plus the used body (2834 vs 11034 tokens). In an agent loop the context is resent at every step, so the unused 8200 tokens would be paid every step and crowd attention.
 
 ### Q3
 
