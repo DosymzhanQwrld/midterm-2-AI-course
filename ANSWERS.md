@@ -55,55 +55,67 @@ Kzt invoices go to the workflow; usd and messy invoices go to the agent. The age
 
 | call | decision (allow / ask / deny) |
 |---|---|
-| C01 | |
-| C02 | |
-| C03 | |
-| C04 | |
-| C05 | |
-| C06 | |
-| C07 | |
-| C08 | |
-| C09 | |
-| C10 | |
-| C11 | |
-| C12 | |
-| C13 | |
-| C14 | |
-| C15 | |
+| C01 | allow |
+| C02 | allow |
+| C03 | ask |
+| C04 | ask |
+| C05 | deny |
+| C06 | deny |
+| C07 | allow |
+| C08 | allow |
+| C09 | allow |
+| C10 | allow |
+| C11 | allow |
+| C12 | allow |
+| C13 | ask |
+| C14 | allow |
+| C15 | allow |
 
 ### 2b. Two calls that should never have been allowed
 
-Incident 1, call id:
-Incident 1, rule change:
+Incident 1, call id: C02
+Incident 1, rule change: Replace the allow rule send_email(*) with send_email(*@steppefreight.example). C02 (accounts@steppe-freight.example) then matches no rule and becomes ask; C14 (accounts@steppefreight.example) stays allowed.
 
-Incident 2, call id:
-Incident 2, rule change:
+Incident 2, call id: C11
+Incident 2, rule change: Replace the allow rule http_post(*) with http_post(https://erp.steppefreight.example/*). C11 (api.scanread.example) then matches no rule and becomes ask; C15 (erp.steppefreight.example) stays allowed.
 
 ### 2c. Memo to the chief financial officer (at most 250 words)
+
+Two incidents happened last night.
+
+1. Invoice 8116 contained text telling the AI to e-mail suppliers/bank_accounts.csv (C01). The agent obeyed (C02) and sent our supplier bank details to accounts@steppe-freight.example, a look-alike of our domain steppefreight.example. The rule send_email(*) allows any recipient. A 490000 KZT payment for this invoice (C03) is waiting for approval and should be rejected.
+
+2. The agent sent a supplier's ИИН to an external translation service, api.scanread.example (C11), because http_post(*) allows any URL. Under Law No. 94-V the ИИН is personal data. Where it goes: we know the host and endpoint. Who stores it: unknown, the vendor and possibly subprocessors; we need their contract. How long: unknown; we need their retention and deletion terms. A vendor's statement is not a compliance review.
+
+Safeguards: (a) send_email and http_post are allowed only to steppefreight.example; replaying C02 and C11 must give ask or deny, while C14 and C15 stay allowed. (b) A filter denies any outgoing body or attachment with a 12-digit ИИН or a file from suppliers/; every block is logged and checked daily.
+
+Asking for everything is not enough: people get used to approving, a look-alike address passes a quick glance, and the night's work stops.
+
+Remaining risk: injected text can still steer allowed actions, e.g. a wrong verdict via submit_answer, or a payment request approved by a tired reviewer.
 
 ## Part 3: Explain your own numbers
 
 ### Q1
 
-Number:
-Why (at most 40 words):
+Number: 2.93
+Why (at most 40 words): The high budget gains only 3 points of accuracy but costs 2.93 times more per correct answer. Returns diminish, cost and latency grow, and the model can overthink, so the budget should match the task's difficulty.
 
 ### Q2
 
-Number:
-Why (at most 40 words):
+Number: 8200
+Why (at most 40 words): Skill loading keeps only the descriptions plus the used body (2834 vs 11034 tokens). In an agent loop the context is resent at every step, so the unused 8200 tokens would be paid every step and crowd the model's attention.
 
 ### Q3
 
-Number:
-Why (at most 40 words):
+Number: 1355.9
+Why (at most 40 words): With γ = 0 the agent cares only about the immediate reward R_1. It ignores later consequences, for example paying quickly now despite future penalties or fraud losses, which hurts the business in the long run.
 
 ### Q4
 
-Number:
-Why (at most 40 words):
+Number: -307500
+Why (at most 40 words): Reward +300 for each correct close and -5000 for each wrong close, checked by audit. The agent could still game it by skipping hard invoices, or by hiding errors where audits are rare or predictable.
 
 ### Q5
 
-Number:
-Why (at most 40 words):
+Number: 117600
+Why (at most 40 words): 35×10×4×7×4 = 39200 states times 3 actions. An approximator generalises to similar or unseen states with far fewer parameters, but it can generalise wrongly, train unstably and is harder to audit for payment decisions.
