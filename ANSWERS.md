@@ -1,8 +1,8 @@
 # Midterm 2: answers
 
-GitHub username:
-Session code:
-Fingerprint:
+GitHub username: dosymzhanqwrld
+Session code: pepper-36
+Fingerprint: 759942d5
 
 > Fill in the three lines above from `my_data/DATA.md`. Do not rename headings or table columns: a script reads the numbers.
 > Write only in the empty cells and lines. Rates as 0.85 or 85 %. Numbers without thousands separators, with a
@@ -18,36 +18,36 @@ Fingerprint:
 
 | design | uncached input tokens | cached tokens | output tokens | cost of one invoice | cost per night | cost per year |
 |---|---|---|---|---|---|---|
-| agent | | | | | | |
-| workflow | | | | | | |
+| agent | 4574 | 18087 | 1370 | 0.01058616 | 15.349932 | 5602.72518 |
+| workflow | 2116 | 3541 | 520 | 0.00405608 | 5.881316 | 2146.68034 |
 
 ### 1c. Success on the test invoices
 
 | design | correct (of 40) | success rate | lower | upper |
 |---|---|---|---|---|
-| agent | | | | |
-| workflow | | | | |
+| agent | 39 | 0.975 | 0.8712 | 0.9956 |
+| workflow | 29 | 0.725 | 0.5716 | 0.8389 |
 
 | design | kzt (of 16) | usd (of 12) | messy (of 12) |
 |---|---|---|---|
-| agent | | | |
-| workflow | | | |
+| agent | 16 | 11 | 12 |
+| workflow | 15 | 9 | 5 |
 
-Do the two overall intervals overlap (yes / no):
-What that lets you say (one sentence):
+Do the two overall intervals overlap (yes / no): no
+What that lets you say (one sentence): The agent is shown to be more accurate overall than the workflow at the 95 % level, but with only 12 to 16 invoices per type no per-type difference (for example on kzt) is shown.
 
 ### 1d. Reliability
 
 | design | chance of 5 correct in a row | expected wrong invoices per night |
 |---|---|---|
-| agent | | |
-| workflow | | |
+| agent | 0.8811 | 36.25 |
+| workflow | 0.2003 | 398.75 |
 
 ### 1e. Decision (at most 150 words)
 
-Chosen design (agent / workflow / hybrid):
+Chosen design (agent / workflow / hybrid): hybrid
 
-(Your decision, using cost, intervals, the invoice types and reliability. Say what you give up.)
+Kzt invoices go to the workflow; usd and messy invoices go to the agent. The agent is shown more accurate overall (0.871–0.996 vs 0.572–0.839, no overlap). The workflow flunks messy invoices worst (5/12), and usd isn't strong either (9/12). On kzt no difference is shown: the agent got 16/16 and the cheaper, more controlled workflow 15/16. The agent costs 0.01059 USD per invoice vs 0.00406, but wrong invoices matter more (36.25 vs 398.75 per night), and all-agent is only about 5603 USD/year. The hybrid costs about 4220 USD per year with about 72 wrong invoices per night. I sacrifice part of the workflow's savings, perhaps a bit of kzt accuracy (one observed miss), and simplicity: a router must identify invoice type, and the agent path needs the harness of Part 2.
 
 ## Part 2: The harness that says no
 
